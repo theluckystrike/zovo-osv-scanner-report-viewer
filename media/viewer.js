@@ -31,7 +31,7 @@
           <button id="openRaw" type="button">Raw JSON</button>
         </div>
         <div class="controls">
-          <input id="search" type="search" placeholder="Filter by OSV/CVE ID, package, ecosystem, lockfile, or summary..." />
+          <input id="search" type="search" placeholder="Filter by OSV/CVE ID, package, registry, lockfile, or summary..." />
           <select id="kind">
             <option value="">All Vulnerabilities</option>
             <option value="hotspot">Hotspots (CRIT/HIGH)</option>
@@ -47,7 +47,7 @@
         <div class="tabs">
           <button class="tab on" data-tab="items" type="button">Vulnerabilities (${s.rowCount})</button>
           <button class="tab" data-tab="hotspots" type="button">Hotspots (${s.hotspotCount})</button>
-          <button class="tab" data-tab="categories" type="button">Ecosystems (${s.categoryCount})</button>
+          <button class="tab" data-tab="categories" type="button">Registries (${s.categoryCount})</button>
           <button class="tab" data-tab="findings" type="button">Findings (${(s.findings || []).length})</button>
         </div>
         <div id="hint" class="hint"></div>
@@ -88,7 +88,7 @@
 
   function renderRows(list) {
     if (!list.length) return '<p class="muted pad">No matching vulnerabilities.</p>';
-    return `<table><thead><tr><th>Badge</th><th>Advisory</th><th>Package</th><th>Ecosystem</th><th>Fixed</th><th>Summary</th></tr></thead><tbody>${
+    return `<table><thead><tr><th>Badge</th><th>Advisory</th><th>Package</th><th>Registry</th><th>Fixed</th><th>Summary</th></tr></thead><tbody>${
       list.map((r) => `<tr data-idx="${r.index}" class="${state.selected === r.index ? 'sel' : ''}">
         <td><span class="badge b-${esc(r.badge.toLowerCase())}">${esc(r.badge)}</span></td>
         <td class="mono">${esc(r.name)}</td>
@@ -115,9 +115,9 @@
       pager.style.display = 'none';
     } else if (state.tab === 'categories') {
       const cats = state.summary.categories || [];
-      pane.innerHTML = cats.length ? `<table><thead><tr><th>Ecosystem</th><th>Vulnerabilities</th><th>Critical/High</th><th>Fixable</th></tr></thead><tbody>${
+      pane.innerHTML = cats.length ? `<table><thead><tr><th>Registry</th><th>Vulnerabilities</th><th>Critical/High</th><th>Fixable</th></tr></thead><tbody>${
         cats.map((c) => `<tr><td>${esc(c.name)}</td><td>${c.count}</td><td>${c.critical}</td><td>${c.fixable}</td></tr>`).join('')
-      }</tbody></table>` : '<p class="muted pad">No ecosystems.</p>';
+      }</tbody></table>` : '<p class="muted pad">No registries.</p>';
       pager.style.display = 'none';
     } else if (state.tab === 'findings') {
       const f = state.summary.findings || [];

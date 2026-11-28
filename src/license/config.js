@@ -13,7 +13,7 @@ module.exports = {
       {
         "id": "auditOsvScanner",
         "title": "Audit OSV-Scanner vulnerability report",
-        "line": "Generates a Markdown supply-chain security audit covering critical CVEs, fixable upgrades, affected ecosystems, and hotspot packages for one report or a folder."
+        "line": "Generates a Markdown supply-chain security audit covering critical CVEs, fixable upgrades, package registries, and hotspot packages for one report or a folder."
       },
       {
         "id": "diffOsvScanner",

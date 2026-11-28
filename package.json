@@ -1,7 +1,7 @@
 {
   "name": "zovo-osv-scanner-report-viewer",
   "displayName": "OSV-Scanner Report Viewer",
-  "description": "Inspect OSV-Scanner JSON vulnerability reports offline. View CVEs, CVSS hotspots, affected ecosystems, fixable upgrades, and lockfile exposures across Go, Python, Java, Rust, and JS.",
+  "description": "Inspect OSV-Scanner JSON vulnerability reports offline. View CVEs, CVSS hotspots, package registries, fixable upgrades, and lockfile exposures across Go, Python, Java, Rust, and JS.",
   "version": "0.1.0",
   "publisher": "zovo",
   "license": "MIT",
@@ -309,7 +309,7 @@
             "description": "Click any osv-scanner.json, osv-report.json, or *.osv.json file in the Explorer, or run Open in OSV-Scanner Report Viewer.\n[Open the sample OSV-Scanner report](command:zovoOsvScanner.openSample)",
             "media": {
               "image": "images/screenshot.png",
-              "altText": "An OSV-Scanner JSON report open in the viewer showing critical CVEs, fixable upgrades, affected ecosystems, and lockfile exposures."
+              "altText": "An OSV-Scanner JSON report open in the viewer showing critical CVEs, fixable upgrades, package registries, and lockfile exposures."
             },
             "completionEvents": [
               "onCommand:zovoOsvScanner.openSample"

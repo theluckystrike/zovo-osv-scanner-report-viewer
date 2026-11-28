@@ -9,7 +9,7 @@ const TRIAL_KEY = 'zovoOsvScanner.proTrial';
 const FEATURES = {
   auditOsvScanner: {
     title: 'Audit OSV-Scanner vulnerability report',
-    detail: 'Generates a Markdown supply-chain security audit covering critical CVEs, fixable upgrades, affected ecosystems, and hotspot packages for one report or a folder.',
+    detail: 'Generates a Markdown supply-chain security audit covering critical CVEs, fixable upgrades, package registries, and hotspot packages for one report or a folder.',
   },
   diffOsvScanner: {
     title: 'Compare two OSV-Scanner reports',

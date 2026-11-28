@@ -16,7 +16,7 @@ Running `osv-scanner scan --format json` across Go, Python, Java, Rust, and npm 
 - Summary bar displays total vulnerabilities, critical and high counts, fixable upgrades, affected packages, and scanned lockfiles.
 - Vulnerabilities table ranks every advisory with severity badges (`CRIT`, `HIGH`, `WARN`, `INFO`), OSV and CVE IDs, package version, fixed release, and summary.
 - Hotspots view isolates critical and high CVSS advisories so urgent supply-chain blockers sit at the top.
-- Ecosystems view groups findings across Go, PyPI, Maven, crates.io, npm, RubyGems, and Packagist with fixable counts.
+- Registries view groups findings across Go, PyPI, Maven, crates.io, npm, RubyGems, and Packagist with fixable counts.
 - Findings view flags critical exposures, available upgrades, multi-CVE packages, and concentrated lockfiles.
 
 ## The Pro tools, with 1 free try
