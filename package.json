@@ -1,0 +1,329 @@
+{
+  "name": "zovo-osv-scanner-report-viewer",
+  "displayName": "OSV-Scanner Report Viewer",
+  "description": "Inspect OSV-Scanner JSON vulnerability reports offline. View CVEs, CVSS hotspots, affected ecosystems, fixable upgrades, and lockfile exposures across Go, Python, Java, Rust, and JS.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-osv-scanner-report-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-osv-scanner-report-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-osv-scanner-report-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "osv-scanner",
+    "osv",
+    "cve",
+    "vulnerability",
+    "security",
+    "sbom",
+    "supply-chain",
+    "devsecops",
+    "json",
+    "report",
+    "offline",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCustomEditor:zovo-osv-scanner.viewer",
+    "onCommand:zovoOsvScanner.openWith",
+    "onCommand:zovoOsvScanner.openSample",
+    "onCommand:zovoOsvScanner.openWalkthrough",
+    "onCommand:zovoOsvScanner.auditOsvScanner",
+    "onCommand:zovoOsvScanner.diffOsvScanner",
+    "onCommand:zovoOsvScanner.exportOsvScannerInventory",
+    "onCommand:zovoOsvScanner.zovoPro.auditOsvScanner",
+    "onCommand:zovoOsvScanner.zovoPro.diffOsvScanner",
+    "onCommand:zovoOsvScanner.zovoPro.exportOsvScannerInventory",
+    "onCommand:zovoOsvScanner.zovoTitle.auditOsvScanner",
+    "onCommand:zovoOsvScanner.zovoTitle.diffOsvScanner",
+    "onCommand:zovoOsvScanner.zovoTitle.exportOsvScannerInventory",
+    "onCommand:zovoOsvScanner.enterLicense",
+    "onCommand:zovoOsvScanner.licenseStatus",
+    "onCommand:zovoOsvScanner.removeLicense",
+    "onCommand:zovoOsvScanner.openRate",
+    "onCommand:zovoOsvScanner.openTools",
+    "onCommand:zovoOsvScanner.openPro",
+    "onUri"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-osv-scanner.viewer",
+        "displayName": "OSV-Scanner Report Viewer",
+        "priority": "default",
+        "selector": [
+          {
+            "filenamePattern": "*.osv.json"
+          },
+          {
+            "filenamePattern": "*.osv-scanner.json"
+          },
+          {
+            "filenamePattern": "osv-scanner.json"
+          },
+          {
+            "filenamePattern": "osv-report.json"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoOsvScanner.openWith",
+        "title": "Open in OSV-Scanner Report Viewer",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.openSample",
+        "title": "Open Sample OSV-Scanner Report",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.openWalkthrough",
+        "title": "Open Getting Started",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.auditOsvScanner",
+        "title": "Audit OSV-Scanner vulnerability report (Pro, 1 free try)",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.diffOsvScanner",
+        "title": "Compare two OSV-Scanner reports (Pro, 1 free try)",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.exportOsvScannerInventory",
+        "title": "Export OSV-Scanner vulnerability inventory (Pro, 1 free try)",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.zovoPro.auditOsvScanner",
+        "title": "Audit OSV-Scanner vulnerability report (Pro)",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.zovoPro.diffOsvScanner",
+        "title": "Compare two OSV-Scanner reports (Pro)",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.zovoPro.exportOsvScannerInventory",
+        "title": "Export OSV-Scanner vulnerability inventory (Pro)",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.zovoTitle.auditOsvScanner",
+        "title": "Audit OSV-Scanner vulnerability report (Pro)",
+        "category": "OSV-Scanner Report Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoOsvScanner.zovoTitle.diffOsvScanner",
+        "title": "Compare two OSV-Scanner reports (Pro)",
+        "category": "OSV-Scanner Report Viewer",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "zovoOsvScanner.zovoTitle.exportOsvScannerInventory",
+        "title": "Export OSV-Scanner vulnerability inventory (Pro)",
+        "category": "OSV-Scanner Report Viewer",
+        "icon": "$(export)"
+      },
+      {
+        "command": "zovoOsvScanner.enterLicense",
+        "title": "Enter Zovo Pro License Key",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.licenseStatus",
+        "title": "Zovo Pro License Status",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.removeLicense",
+        "title": "Remove Zovo Pro License Key",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.openRate",
+        "title": "Rate OSV-Scanner Report Viewer",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.openTools",
+        "title": "More Free Zovo Tools",
+        "category": "OSV-Scanner Report Viewer"
+      },
+      {
+        "command": "zovoOsvScanner.openPro",
+        "title": "Zovo Pro",
+        "category": "OSV-Scanner Report Viewer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "zovoOsvScanner.openWith",
+          "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zovoOsvScanner.zovoPro.auditOsvScanner",
+          "when": "(resourceFilename =~ /\\.json$/i || explorerResourceIsFolder) && config.zovoOsvScanner.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOsvScanner.zovoPro.diffOsvScanner",
+          "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder && config.zovoOsvScanner.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOsvScanner.zovoPro.exportOsvScannerInventory",
+          "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder && config.zovoOsvScanner.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "zovoOsvScanner.zovoTitle.auditOsvScanner",
+          "when": "activeCustomEditorId == zovo-osv-scanner.viewer && config.zovoOsvScanner.showProTools",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zovoOsvScanner.zovoTitle.diffOsvScanner",
+          "when": "activeCustomEditorId == zovo-osv-scanner.viewer && config.zovoOsvScanner.showProTools",
+          "group": "navigation@2"
+        },
+        {
+          "command": "zovoOsvScanner.zovoTitle.exportOsvScannerInventory",
+          "when": "activeCustomEditorId == zovo-osv-scanner.viewer && config.zovoOsvScanner.showProTools",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoOsvScanner.auditOsvScanner",
+          "when": "config.zovoOsvScanner.showProTools"
+        },
+        {
+          "command": "zovoOsvScanner.diffOsvScanner",
+          "when": "config.zovoOsvScanner.showProTools"
+        },
+        {
+          "command": "zovoOsvScanner.exportOsvScannerInventory",
+          "when": "config.zovoOsvScanner.showProTools"
+        },
+        {
+          "command": "zovoOsvScanner.zovoPro.auditOsvScanner",
+          "when": "false"
+        },
+        {
+          "command": "zovoOsvScanner.zovoPro.diffOsvScanner",
+          "when": "false"
+        },
+        {
+          "command": "zovoOsvScanner.zovoPro.exportOsvScannerInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoOsvScanner.zovoTitle.auditOsvScanner",
+          "when": "false"
+        },
+        {
+          "command": "zovoOsvScanner.zovoTitle.diffOsvScanner",
+          "when": "false"
+        },
+        {
+          "command": "zovoOsvScanner.zovoTitle.exportOsvScannerInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OSV-Scanner Report Viewer",
+      "properties": {
+        "zovoOsvScanner.maxFileMB": {
+          "type": "number",
+          "default": 32,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "OSV-Scanner JSON reports up to this size open in OSV-Scanner Report Viewer."
+        },
+        "zovoOsvScanner.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Vulnerability rows shown on one page."
+        },
+        "zovoOsvScanner.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, report diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoOsvScanner.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 OSV-Scanner reports open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoOsvScanner.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.osvscanner.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoOsvScanner.start",
+        "title": "Get started with OSV-Scanner Report Viewer",
+        "description": "Inspect OSV-Scanner JSON vulnerability reports offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an OSV-Scanner JSON report",
+            "description": "Click any osv-scanner.json, osv-report.json, or *.osv.json file in the Explorer, or run Open in OSV-Scanner Report Viewer.\n[Open the sample OSV-Scanner report](command:zovoOsvScanner.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An OSV-Scanner JSON report open in the viewer showing critical CVEs, fixable upgrades, affected ecosystems, and lockfile exposures."
+            },
+            "completionEvents": [
+              "onCommand:zovoOsvScanner.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

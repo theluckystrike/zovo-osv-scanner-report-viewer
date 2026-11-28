@@ -1,0 +1,209 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "services/auth/go.mod",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "golang.org/x/crypto",
+            "version": "0.17.0",
+            "ecosystem": "Go"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GO-2024-3321",
+              "aliases": ["CVE-2024-45337", "GHSA-v778-237x-gjrc"],
+              "summary": "Misuse of ServerConfig.PublicKeyCallback may cause authorization bypass in golang.org/x/crypto/ssh",
+              "details": "Applications using PublicKeyCallback to make authorization decisions may allow attackers to bypass authentication by sending multiple public keys.",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N" }],
+              "database_specific": { "severity": "CRITICAL" },
+              "affected": [
+                {
+                  "package": { "name": "golang.org/x/crypto", "ecosystem": "Go" },
+                  "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "0" }, { "fixed": "0.31.0" }] }]
+                }
+              ],
+              "references": [{ "type": "ADVISORY", "url": "https://pkg.go.dev/vuln/GO-2024-3321" }]
+            },
+            {
+              "id": "GO-2024-2687",
+              "aliases": ["CVE-2023-45288"],
+              "summary": "HTTP/2 CONTINUATION flood causes excessive CPU usage",
+              "details": "An attacker can send a stream of CONTINUATION frames to exhaust CPU resources during header decoding.",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H" }],
+              "database_specific": { "severity": "HIGH" },
+              "affected": [
+                {
+                  "package": { "name": "golang.org/x/crypto", "ecosystem": "Go" },
+                  "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "0" }, { "fixed": "0.22.0" }] }]
+                }
+              ],
+              "references": [{ "type": "ADVISORY", "url": "https://pkg.go.dev/vuln/GO-2024-2687" }]
+            }
+          ],
+          "groups": [
+            { "ids": ["GO-2024-3321"], "aliases": ["CVE-2024-45337"], "max_severity": "9.1" },
+            { "ids": ["GO-2024-2687"], "aliases": ["CVE-2023-45288"], "max_severity": "7.5" }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "services/billing/requirements.txt",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "cryptography",
+            "version": "41.0.7",
+            "ecosystem": "PyPI"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-3ww4-gg4f-jr7f",
+              "aliases": ["CVE-2024-26130"],
+              "summary": "NULL pointer dereference in PKCS12 serialization when key and certificate do not match",
+              "details": "Passing a mismatched private key and certificate into serialize_key_and_certificates crashes the Python process.",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H" }],
+              "database_specific": { "severity": "HIGH" },
+              "affected": [
+                {
+                  "package": { "name": "cryptography", "ecosystem": "PyPI" },
+                  "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "38.0.0" }, { "fixed": "42.0.4" }] }]
+                }
+              ],
+              "references": [{ "type": "ADVISORY", "url": "https://github.com/advisories/GHSA-3ww4-gg4f-jr7f" }]
+            }
+          ],
+          "groups": [
+            { "ids": ["GHSA-3ww4-gg4f-jr7f"], "aliases": ["CVE-2024-26130"], "max_severity": "7.5" }
+          ]
+        },
+        {
+          "package": {
+            "name": "urllib3",
+            "version": "2.0.6",
+            "ecosystem": "PyPI"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-34jh-p97f-mpxf",
+              "aliases": ["CVE-2024-37891"],
+              "summary": "Proxy-Authorization request header is not stripped during cross-origin redirects",
+              "details": "When using Proxy-Authorization headers with urllib3 redirects, credentials can leak to a redirected host.",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N" }],
+              "database_specific": { "severity": "MODERATE" },
+              "affected": [
+                {
+                  "package": { "name": "urllib3", "ecosystem": "PyPI" },
+                  "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "2.0.0" }, { "fixed": "2.2.2" }] }]
+                }
+              ],
+              "references": [{ "type": "ADVISORY", "url": "https://github.com/advisories/GHSA-34jh-p97f-mpxf" }]
+            }
+          ],
+          "groups": [
+            { "ids": ["GHSA-34jh-p97f-mpxf"], "aliases": ["CVE-2024-37891"], "max_severity": "4.4" }
+          ]
+        },
+        {
+          "package": {
+            "name": "werkzeug",
+            "version": "3.0.1",
+            "ecosystem": "PyPI"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-q34m-jh98-gwm2",
+              "aliases": ["CVE-2024-49766"],
+              "summary": "safe_join allows path traversal on Windows device names",
+              "details": "Handling crafted paths on Windows hosts can bypass directory confinement in Werkzeug safe_join.",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N" }],
+              "database_specific": { "severity": "LOW" },
+              "affected": [
+                {
+                  "package": { "name": "werkzeug", "ecosystem": "PyPI" },
+                  "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "3.0.6" }] }]
+                }
+              ],
+              "references": [{ "type": "ADVISORY", "url": "https://github.com/advisories/GHSA-q34m-jh98-gwm2" }]
+            }
+          ],
+          "groups": [
+            { "ids": ["GHSA-q34m-jh98-gwm2"], "aliases": ["CVE-2024-49766"], "max_severity": "3.7" }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "apps/web/package-lock.json",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "express",
+            "version": "4.18.2",
+            "ecosystem": "npm"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-rv95-896h-c2vc",
+              "aliases": ["CVE-2024-29041"],
+              "summary": "Open redirect vulnerability in Express response.redirect",
+              "details": "Untrusted URLs passed to res.redirect can redirect users to unexpected external origins.",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N" }],
+              "database_specific": { "severity": "MODERATE" },
+              "affected": [
+                {
+                  "package": { "name": "express", "ecosystem": "npm" },
+                  "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "0" }, { "fixed": "4.19.2" }] }]
+                }
+              ],
+              "references": [{ "type": "ADVISORY", "url": "https://github.com/advisories/GHSA-rv95-896h-c2vc" }]
+            }
+          ],
+          "groups": [
+            { "ids": ["GHSA-rv95-896h-c2vc"], "aliases": ["CVE-2024-29041"], "max_severity": "6.1" }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "crates/worker/Cargo.lock",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "openssl",
+            "version": "0.10.55",
+            "ecosystem": "crates.io"
+          },
+          "vulnerabilities": [
+            {
+              "id": "RUSTSEC-2024-0357",
+              "aliases": ["CVE-2024-3651"],
+              "summary": "Use-after-free in rust-openssl X509StoreRef certificate verification",
+              "details": "Concurrent verification across shared store references can trigger memory corruption under custom callbacks.",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H" }],
+              "database_specific": { "severity": "HIGH" },
+              "affected": [],
+              "references": [{ "type": "ADVISORY", "url": "https://rustsec.org/advisories/RUSTSEC-2024-0357" }]
+            }
+          ],
+          "groups": [
+            { "ids": ["RUSTSEC-2024-0357"], "aliases": ["CVE-2024-3651"], "max_severity": "8.1" }
+          ]
+        }
+      ]
+    }
+  ]
+}

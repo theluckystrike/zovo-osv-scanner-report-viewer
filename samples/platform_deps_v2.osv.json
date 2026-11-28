@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "services/billing/requirements.txt",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "urllib3",
+            "version": "2.0.6",
+            "ecosystem": "PyPI"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-34jh-p97f-mpxf",
+              "aliases": ["CVE-2024-37891"],
+              "summary": "Proxy-Authorization request header is not stripped during cross-origin redirects",
+              "details": "When using Proxy-Authorization headers with urllib3 redirects, credentials can leak to a redirected host.",
+              "database_specific": { "severity": "MODERATE" },
+              "affected": [
+                {
+                  "package": { "name": "urllib3", "ecosystem": "PyPI" },
+                  "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "2.0.0" }, { "fixed": "2.2.2" }] }]
+                }
+              ]
+            }
+          ],
+          "groups": [
+            { "ids": ["GHSA-34jh-p97f-mpxf"], "aliases": ["CVE-2024-37891"], "max_severity": "4.4" }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "services/ledger/pom.xml",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "org.springframework:spring-web",
+            "version": "6.1.5",
+            "ecosystem": "Maven"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-ccgv-vj62-xf9h",
+              "aliases": ["CVE-2024-38816"],
+              "summary": "Path traversal vulnerability in functional web frameworks WebMvc.fn and WebFlux.fn",
+              "details": "Applications serving static resources with RouterFunctions can expose files outside the configured root directory.",
+              "database_specific": { "severity": "HIGH" },
+              "affected": [
+                {
+                  "package": { "name": "org.springframework:spring-web", "ecosystem": "Maven" },
+                  "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "6.1.0" }, { "fixed": "6.1.13" }] }]
+                }
+              ]
+            }
+          ],
+          "groups": [
+            { "ids": ["GHSA-ccgv-vj62-xf9h"], "aliases": ["CVE-2024-38816"], "max_severity": "7.5" }
+          ]
+        }
+      ]
+    }
+  ]
+}
